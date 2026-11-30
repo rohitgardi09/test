@@ -1,62 +1,91 @@
+========================================
+1. CREATE USER
+========================================
+
 {
-  "adId": "LOGGED_IN_ADMIN_AD_ID",
+  "adId": "V12369852",
+  "groupCode": "BIZ",
+  "firstName": "Rahul",
+  "lastName": "Patil",
+  "designation": "Manager",
+  "mobilePhone": "9876543210",
+  "emailId": "rahul.patil123@example.com",
+  "officeAddress": "Navi Mumbai",
+  "primaryRoleCode": "CHANNEL_MANAGER"
+}
+
+
+========================================
+2. UPDATE USER
+========================================
+
+{
+  "adId": "V123698522",
   "userCreationRequest": {
-    "adId": "PRIMARY_USER_AD_ID"
-  },
+    "adId": "V123698522",
+    "groupCode": "BANK_IT",
+    "firstName": "Rohit",
+    "lastName": "Patil",
+    "designation": "Software Engineer",
+    "mobilePhone": "9876543210",
+    "emailId": "rohit125@example.com",
+    "officeAddress": "Navi Mumbai",
+    "primaryRoleCode": "CHANNEL_MANAGER"
+  }
+}
+
+
+========================================
+3. SECONDARY ROLE ASSIGNMENT
+========================================
+
+{
+  "adId": "V12369852",
   "secondaryRoleAssignment": {
-    "secondaryRoleCode": "RELATIONSHIP_MANAGER",
-    "secondaryAdId": "SECONDARY_USER_AD_ID",
+    "secondaryRoleCode": "ONBOARDING_MANAGER",
+    "secondaryAdId": "V123698522",
     "fromDate": 1795824000000,
     "toDate": 1827360000000,
     "remarks": "Secondary role assignment"
-  },
+  }
+}
+
+
+========================================
+4. RELIEVED STATUS - TRUE
+========================================
+
+{
+  "adId": "V12369852",
+  "relievedStatus": true
+}
+
+
+========================================
+5. RELIEVED STATUS - FALSE
+========================================
+
+{
+  "adId": "V12369852",
   "relievedStatus": false
 }
 
 
+========================================
+6. ACTIVATION
+========================================
 
-
-
-
-@Mapping(target = "firstName", source = "userCreationRequest.firstName")
-@Mapping(target = "lastName", source = "userCreationRequest.lastName")
-@Mapping(target = "designation", source = "userCreationRequest.designation")
-@Mapping(target = "phoneNumber", source = "userCreationRequest.mobilePhone")
-@Mapping(target = "emailId", source = "userCreationRequest.emailId")
-@Mapping(target = "officeAddress", source = "userCreationRequest.officeAddress")
-@Mapping(target = "authStatus", expression = "java(AuthStatus.PENDING)")
-void updateUserAndAdmins(
-        UpdateUserRequest updateUserRequest,
-        @MappingTarget Users user
-);
-
-
-
-public Users updateUserAndAdmins(UpdateUserRequest updateUserRequest) {
-    try {
-        log.info("Starting User and Admin update for AD ID: {}",
-                updateUserRequest.getAdId());
-
-        Users user = userManagementValidator
-                .getUserByAdId(updateUserRequest.getAdId());
-
-        userManagementMapper.updateUserAndAdmins(updateUserRequest, user);
-
-        Users updatedUser = userManagementRepository.save(user);
-
-        log.info("User and Admin updated successfully for AD ID: {}",
-                updateUserRequest.getAdId());
-
-        return updatedUser;
-
-    } catch (AdminPortalException e) {
-        log.error("Error while updating User and Admin", e);
-        throw e;
-    } catch (Exception e) {
-        log.error("Error while updating User and Admin", e);
-        throw new AdminPortalException(GENERIC_ERROR_CODE, GENERIC_ERROR_MESSAGE);
-    }
+{
+  "adId": "V12369852",
+  "status": "Active"
 }
 
 
+========================================
+7. INACTIVATION
+========================================
 
+{
+  "adId": "V12369852",
+  "status": "Inactive"
+}
